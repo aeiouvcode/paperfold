@@ -37,6 +37,12 @@ body {
   transition: border-color .15s ease;
 }
 .drop:active .drop-inner, .drop.over .drop-inner { border-color: var(--accent); }
+/* The file input is a 1px opacity-0 element inside this label, so it is a real tab stop that
+   paints nothing: a keyboard user lands on it and the screen does not change. This gives the
+   visible drop zone the same accent border it already uses for :active and drag-over, but only
+   on :focus-visible inside the input - a pointer click focuses the input without focus-visible,
+   so a mouse user sees exactly what they saw before. */
+.drop:has(input:focus-visible) .drop-inner { border-color: var(--accent); }
 .drop-title { font-size: 18px; font-weight: 600; }
 .drop-sub { color: var(--ink-soft); margin-top: 2px; font-size: 14px; }
 
